@@ -12,6 +12,7 @@ class Job extends Model
     /** @use HasFactory<\Database\Factories\JobFactory> */
     use HasFactory;
 
+    protected static $unguarded = true;
     public function employer(): belongsTo
     {
         return $this->belongsTo(Employer::class);

@@ -1,3 +1,3 @@
-@props(['width' => 90])
+@props(['employer' ,'width' => 90])
 
-<img src="https://picsum.photos/seed/{{ rand(0, 10000) }}/{{ $width }}" alt="Logo Company" class="rounded-xl">
+<img src="{{ asset($employer->logo) }}" alt="Logo Company" class="rounded-xl" width="{{ $width }}">

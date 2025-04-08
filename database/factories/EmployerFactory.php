@@ -17,9 +17,10 @@ class EmployerFactory extends Factory
      */
     public function definition(): array
     {
+        $seed = rand(0, 10000);
         return [
             'name' => fake()->company,
-            'logo' => fake()->imageUrl(),
+            'logo' => "https://picsum.photos/seed/$seed/300",
             'user_id' => User::factory(),
         ];
     }
