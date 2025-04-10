@@ -6,6 +6,7 @@ use App\Http\Requests\UpdateJobRequest;
 use App\Models\Job;
 use App\Models\Tag;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -17,15 +18,14 @@ class JobController extends Controller
     {
         $jobs = Job::latest()
             ->with(['employer', 'tags'])
-            ->get()
-            ->groupBy('featured');
+            ->get();
+
 
         return view('jobs.index', [
-            'jobs' => $jobs[0],
-            'featuredJobs' => $jobs[1],
-            'tags' => Tag::all(),
+            'jobs' => $jobs->take(10),
+            'featuredJobs' => $jobs->where('featured', true)->splice(0,6),
+            'tags' => Tag::latest()->take(15)->get(),
         ]);
-
     }
 
     public function create()
@@ -55,11 +55,11 @@ class JobController extends Controller
             foreach (explode(',', $attributes['tags']) as $tag) {
                 $tag = trim($tag);
 
-                if($tag === strtoupper($tag)){
+                if ($tag === strtoupper($tag)) {
                     $job->tag($tag);
                 }
 
-                if($tag !== strtoupper($tag)){
+                if ($tag !== strtoupper($tag)) {
                     $job->tag(strtolower($tag));
                 }
             }

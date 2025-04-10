@@ -3,13 +3,9 @@
         <section class="text-center pt-6">
             <h1 class="font-bold text-4xl">Let's Find Your Next Job</h1>
 
-{{--            <form action="" class="mt-6">--}}
-{{--                <input type="text" class="bg-white/15  border border-blue-400/30 rounded-xl px-5 py-2 w-full max-w-xl" placeholder="I'm looking for...">--}}
-{{--            </form>--}}
-
-        <x-forms.form action="/search" class="mt-6">
-                <x-forms.input :label="false" name="q"  class="border border-blue-400" placeholder="I'm looking for..."/>
-        </x-forms.form>
+            <x-forms.form action="/search" class="mt-6">
+                <x-forms.input :label="false" name="q" class="border border-blue-400" placeholder="I'm looking for..."/>
+            </x-forms.form>
         </section>
 
         <section class="pt-10">
@@ -33,7 +29,12 @@
         </section>
 
         <section>
-            <x-section-heading>Recent Jobs</x-section-heading>
+            <div class="flex justify-between items-center">
+                <x-section-heading>Recent Jobs</x-section-heading>
+                <a href="" class="-mb-8 mr-3 hover:text-blue-400">Show All...</a>
+            </div>
+
+
             <div class="mt-6 space-y-6">
                 @foreach($jobs as $job)
                     <x-job-card-wide :$job/>

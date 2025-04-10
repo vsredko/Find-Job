@@ -14,7 +14,7 @@ class SearchController extends Controller
         $jobs = Job::query()
             ->with(['employer', 'tags'])
             ->where('title', 'LIKE', '%' . $search . '%')
-            ->get();
+            ->paginate(5);
 
         return view('result', ['jobs' => $jobs, 'search' => $search]);
     }

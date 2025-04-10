@@ -12,7 +12,7 @@ class TagController extends Controller
     {
         $search = $tag->name;
 
-        $jobs = $tag->jobs()->with(['employer', 'tags'])->get();
+        $jobs = $tag->jobs()->with(['employer', 'tags'])->paginate(5);
 
         return view('result', ['jobs' => $jobs, 'search' => $search]);
     }

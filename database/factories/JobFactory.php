@@ -17,7 +17,6 @@ class JobFactory extends Factory
      */
     public function definition(): array
     {
-
         return [
             'employer_id' => Employer::factory(),
             'title' => fake()->jobTitle,
@@ -25,7 +24,7 @@ class JobFactory extends Factory
             'location' => 'Remote',
             'schedule' => fake()->randomElement(['Full Time', 'Part Time']),
             'url' => fake()->url,
-            'featured' => false,
+            'featured' => fake()->boolean,
         ];
     }
 }

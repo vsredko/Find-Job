@@ -1,8 +1,18 @@
 @props(['job'])
 
-<x-panel class="flex gap-x-6">
+@php
+    $featured = '';
+    $width = 110;
+
+    if ($job->featured) {
+       $featured = 'border-6 border-l-green-800';
+       $width = 130;
+    }
+@endphp
+
+<x-panel class="flex gap-x-6 {{ $featured }}">
    <div>
-       <x-employer-logo :employer="$job->employer" :width="100"/>
+       <x-employer-logo :employer="$job->employer" :$width/>
    </div>
 
     <div class="flex-1 flex flex-col">
@@ -13,7 +23,7 @@
                 {{ $job->title }}
             </a>
         </h3>
-        <p class="text-sm mt-auto text-gray-400">{{ $job->salary }}</p>
+        <p class="text-sm mt-5 text-gray-400">{{ $job->salary }}</p>
     </div>
 
     <div class="">

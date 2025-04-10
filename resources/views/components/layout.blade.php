@@ -17,44 +17,46 @@
 <body class="bg-black text-white font-hanken-grotesk min-h-[100dvh]">
 <div class="px-10">
     <nav class="flex justify-between items-center py-4 border-b border-white/20">
-        <div>
+        <div class="">
             <a href="/">
                 <img src="{{ Vite::asset('resources/images/logo.svg') }}" alt="logo">
             </a>
         </div>
 
-        <div class="space-x-6 font-bold ">
+        <div class="ml-12 space-x-10 font-bold text-xl">
             <a href="" class="hover:text-blue-400">Jobs</a>
-            <a href="" class="hover:text-blue-400">Careers</a>
-            <a href="" class="hover:text-blue-400">Salaries</a>
             <a href="" class="hover:text-blue-400">Companies</a>
+            <a href="/about" class="hover:text-blue-400">About</a>
         </div>
 
-        @auth
-            <div class="space-x-6 font-bold flex">
-                <a href="/jobs/create" class="hover:text-blue-400">Post a Job</a>
+        <div class="">
+            @auth
+                <div class="space-x-6 font-bold flex">
+                    <a href="/jobs/create" class="hover:text-blue-400">Post a Job</a>
 
-                <form method="POST" action="/logout">
-                    @csrf
-                    @method('DELETE')
-                    <button>Log Out</button>
-                </form>
-            </div>
-        @endauth
+                    <form method="POST" action="/logout">
+                        @csrf
+                        @method('DELETE')
+                        <button>Log Out</button>
+                    </form>
+                </div>
+            @endauth
 
-        @guest
-            <div class="space-x-6 font-bold ">
-                <a href="/login" class="hover:text-blue-400">Log In</a>
-                <a href="/register" class="hover:text-blue-400">Sign Up</a>
-            </div>
-        @endguest
+            @guest
+                <div class="space-x-6 font-bold ">
+                    <a href="/login" class="hover:text-blue-400">Log In</a>
+                    <a href="/register" class="hover:text-blue-400">Sign Up</a>
+                </div>
+            @endguest
+        </div>
+
     </nav>
 
-    <main class="mt-10 max-w-[986px] mx-auto pb-10 min-h-[75dvh]">
+    <main class="mt-10 max-w-[986px] mx-auto pb-10 min-h-[calc(100vh-15rem)]">
         {{ $slot }}
     </main>
 
-    <footer class="pt-10 pb-10 border-t border-white/20">
+    <footer class="pt-12 pb-10 border-t border-white/20">
         <div class="text-center text-white/15">
             <p>Work is not a wolf, work is work, and walk is walk. And a wolf is a wolf...</p>
         </div>
