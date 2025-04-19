@@ -2,101 +2,73 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreJobRequest;
 use App\Http\Requests\UpdateJobRequest;
 use App\Models\Job;
 use App\Models\Tag;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class JobController extends Controller
 {
 
-    public function index()
+    public function index(): View
     {
         $jobs = Job::latest()
             ->with(['employer', 'tags'])
-            ->get();
-
+            ->paginate(5);
 
         return view('jobs.index', [
-            'jobs' => $jobs->take(10),
-            'featuredJobs' => $jobs->where('featured', true)->splice(0,6),
-            'tags' => Tag::latest()->take(15)->get(),
+            'jobs' => $jobs
         ]);
     }
 
-    public function create()
+    public function create(): View
     {
         return view('jobs.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreJobRequest $request): RedirectResponse
     {
-        $attributes = $request->validate([
-            'title' => ['required'],
-            'salary' => ['required'],
-            'location' => ['required'],
-            'schedule' => ['required', Rule::in(['Part Time', 'Full Time'])],
-            'url' => ['required', 'active_url'],
-            'tags' => ['nullable'],
-        ]);
-
-        $attributes['featured'] = $request->has('featured');
-
         $job = Auth::user()
             ->employer
             ->jobs()
-            ->create(Arr::except($attributes, ['tags']));
+            ->create($request->jobAttributes());
 
-        if ($attributes['tags'] ?? false) {
-            foreach (explode(',', $attributes['tags']) as $tag) {
-                $tag = trim($tag);
-
-                if ($tag === strtoupper($tag)) {
-                    $job->tag($tag);
-                }
-
-                if ($tag !== strtoupper($tag)) {
-                    $job->tag(strtolower($tag));
-                }
-            }
+        if ($request->tags() ?? false) {
+            $job->addTags($request->tags());
         }
 
-        return redirect('/');
+        return redirect()->route('home');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Job $job)
+    public function edit(Job $job): View
     {
-        //
+        return view('jobs.edit', ['job' => $job]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Job $job)
+    public function update(UpdateJobRequest $request, Job $job): RedirectResponse
     {
-        //
+        $job->update($request->jobAttributes());
+
+        $job->deleteTags();
+        if ($request->tags() ?? false) {
+            $job->addTags($request->tags());
+        }
+
+        return redirect()->route('employers.show', $job->employer->id);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateJobRequest $request, Job $job)
+    public function destroy(Job $job): RedirectResponse
     {
-        //
-    }
+        $job->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Job $job)
-    {
-        //
+        return redirect()->route('employers.show', $job->employer->id);
+
     }
 }

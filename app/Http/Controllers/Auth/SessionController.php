@@ -1,20 +1,23 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
+use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class SessionController extends Controller
 {
-    public function create()
+    public function create(): View
     {
         return view('auth.login');
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $attributes = $request->validate([
             'email' => ['required', 'email'],
@@ -41,13 +44,13 @@ class SessionController extends Controller
 
         request()->session()->regenerate();
 
-        return redirect()->intended('/'); // maybe not work
+        return redirect()->intended('/');
     }
 
-    public function destroy()
+    public function destroy(): RedirectResponse
     {
         Auth::logout();
 
-        return redirect('/login');
+        return redirect()->route('login');
     }
 }

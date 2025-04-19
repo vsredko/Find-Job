@@ -1,7 +1,9 @@
 @props(['job'])
 
 <x-panel class="flex flex-col text-center">
-    <a href="" class="self-start text-sm text-blue-400/50">{{ $job->employer->name }}</a>
+    <a href="{{ route('employers.show', $job->employer->id) }}" class="self-start text-sm text-blue-400/50">
+        {{ $job->employer->name }}
+    </a>
 
     <div class="py-8">
         <h3 class="text-xl font-bold group-hover:text-blue-400 transition-colors duration-300">

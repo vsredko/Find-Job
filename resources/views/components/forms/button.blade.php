@@ -1,5 +1,5 @@
 @php
-    $classes = 'bg-blue-800 rounded py-2 px-6 font-bold';
+    $classes = 'bg-blue-800 rounded py-2 px-6 font-bold cursor-pointer';
 @endphp
 
 <button {{ $attributes(['class' => $classes]) }}>{{ $slot }}</button>

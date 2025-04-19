@@ -1,45 +1,17 @@
 <x-layout>
-    <div class="space-y-10">
-        <section class="text-center pt-6">
-            <h1 class="font-bold text-4xl">Let's Find Your Next Job</h1>
+    <x-page-heading>Jobs</x-page-heading>
 
-            <x-forms.form action="/search" class="mt-6">
-                <x-forms.input :label="false" name="q" class="border border-blue-400" placeholder="I'm looking for..."/>
-            </x-forms.form>
-        </section>
+    <div class="space-y-6">
+        <div>
+            {{$jobs->onEachSide(1)->links('components.pagination')}}
+        </div>
 
-        <section class="pt-10">
-            <x-section-heading>Future Jobs</x-section-heading>
+        @foreach($jobs as $job)
+            <x-job-card-wide :$job/>
+        @endforeach
 
-            <div class="grid lg:grid-cols-3 gap-8 mt-6">
-                @foreach($featuredJobs as $job)
-                    <x-job-card :$job/>
-                @endforeach
-            </div>
-        </section>
-
-        <section>
-            <x-section-heading>Tags</x-section-heading>
-
-            <div class="mt-6 space-x-1">
-                @foreach($tags as $tag)
-                    <x-tag :$tag/>
-                @endforeach
-            </div>
-        </section>
-
-        <section>
-            <div class="flex justify-between items-center">
-                <x-section-heading>Recent Jobs</x-section-heading>
-                <a href="" class="-mb-8 mr-3 hover:text-blue-400">Show All...</a>
-            </div>
-
-
-            <div class="mt-6 space-y-6">
-                @foreach($jobs as $job)
-                    <x-job-card-wide :$job/>
-                @endforeach
-            </div>
-        </section>
+        <div>
+            {{$jobs->onEachSide(1)->links('components.pagination')}}
+        </div>
     </div>
 </x-layout>

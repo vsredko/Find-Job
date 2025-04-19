@@ -1,13 +1,15 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Pages;
 
 
+use App\Http\Controllers\Controller;
 use App\Models\Job;
+use Illuminate\View\View;
 
 class SearchController extends Controller
 {
-    public function __invoke()
+    public function __invoke(): View
     {
         $search = request('q');
 
@@ -16,6 +18,6 @@ class SearchController extends Controller
             ->where('title', 'LIKE', '%' . $search . '%')
             ->paginate(5);
 
-        return view('result', ['jobs' => $jobs, 'search' => $search]);
+        return view('pages.result', ['jobs' => $jobs, 'search' => $search]);
     }
 }

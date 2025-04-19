@@ -21,7 +21,8 @@ class EmployerFactory extends Factory
 
         return [
             'name' => fake()->company,
-            'logo' => "https://picsum.photos/seed/$seed/300",
+//            'logo' => "https://picsum.photos/seed/$seed/300",
+            'logo' => "https://via.assets.so/album.png?id=$seed&w=300&h=300",
             'user_id' => User::factory(),
         ];
     }
