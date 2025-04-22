@@ -47,7 +47,7 @@
         </div>
     </x-forms.form>
 
-    <x-forms.form method="POST" action="{{ route('jobs.destroy', $job->id) }}" id="delete-form">
+    <x-forms.form id="delete-form" method="POST" action="{{ route('jobs.destroy', $job->id) }}">
         @method('DELETE')
     </x-forms.form>
 </x-layout>

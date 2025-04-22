@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class Employer extends Model
 {
@@ -22,5 +24,20 @@ class Employer extends Model
     public function jobs(): HasMany
     {
         return $this->hasMany(Job::class);
+    }
+
+    public function deleteLogo(): bool
+    {
+       return Storage::disk('public')
+            ->delete(str_replace(
+                'storage/',
+                '',
+                $this->logo
+            ));
+    }
+
+    public function storeLogo(UploadedFile $logo): string
+    {
+        return ('storage/' . $logo->store('logos'));
     }
 }

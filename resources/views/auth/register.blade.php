@@ -5,7 +5,7 @@
         <x-forms.input label="Name" name="name" required/>
         <x-forms.input label="Email" name="email" type="email" required/>
         <x-forms.input label="Password" name="password" type="password" required/>
-        <x-forms.input label="Password Confirmation" name="password_confirmation" type="password" required/>
+        <x-forms.input label="Confirm Password" name="password_confirmation" type="password" required/>
 
         <x-forms.divider/>
 
