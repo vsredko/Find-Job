@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreJobRequest;
+use App\Http\Requests\JobRequest;
 use App\Http\Requests\UpdateJobRequest;
 use App\Models\Job;
 use App\Models\Tag;
@@ -33,7 +33,7 @@ class JobController extends Controller
         return view('jobs.create');
     }
 
-    public function store(StoreJobRequest $request): RedirectResponse
+    public function store(JobRequest $request): RedirectResponse
     {
         $job = Auth::user()
             ->employer
@@ -52,7 +52,7 @@ class JobController extends Controller
         return view('jobs.edit', ['job' => $job]);
     }
 
-    public function update(UpdateJobRequest $request, Job $job): RedirectResponse
+    public function update(JobRequest $request, Job $job): RedirectResponse
     {
         $job->update($request->jobAttributes());
 

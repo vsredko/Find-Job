@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 
-class StoreJobRequest extends FormRequest
+class JobRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -26,7 +26,7 @@ class StoreJobRequest extends FormRequest
             'location' => ['required'],
             'schedule' => ['required', Rule::in(['Part Time', 'Full Time'])],
             'url' => ['required', 'active_url'],
-            'tags' => ['nullable'],
+            'tags' => ['nullable', 'regex:/^[A-Za-zА-Яа-я ,]+$/'],
         ];
     }
 
