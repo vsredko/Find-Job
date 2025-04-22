@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\RegisterUserRequest;
+use App\Models\Employer;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,26 +21,13 @@ class RegisterUserController extends Controller
 
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(RegisterUserRequest $request): RedirectResponse
     {
-        $userAttributes = $request->validate([
-            'name' => ['required'],
-            'email' => ['required', 'email', 'unique:users,email'],
-            'password' => ['required', 'confirmed', Password::min(6)],
-        ]);
-
-        $employerAttributes = $request->validate([
-            'employer' => ['required'],
-            'logo' => ['required', File::types(['png', 'jpg', 'jpeg', 'webp'])],
-        ]);
-
-        $user = User::create($userAttributes);
-
-        $logoPath = $request->logo->store('logos');
+        $user = User::create($request->userAttributes());
 
         $user->employer()->create([
-            'name' => $employerAttributes['employer'],
-            'logo' => 'storage/'. $logoPath,
+            'name' => $request->employerAttributes()['name'],
+            'logo' => Employer::storeLogo($request->employerAttributes()['logo']),
         ]);
 
         Auth::login($user);

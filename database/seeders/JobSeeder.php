@@ -16,9 +16,9 @@ class JobSeeder extends Seeder
      */
     public function run(): void
     {
-        $countTags = 8;
-        $countJobs = 50;
-        $countEmployers = 5;
+        $countTags = 10;
+        $countJobs = 200;
+        $countEmployers = 50;
 
         $tags = Tag::factory($countTags)->create();
         $employers = Employer::factory($countEmployers)->create();

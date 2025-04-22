@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,34 +18,13 @@ class SessionController extends Controller
         return view('auth.login');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(LoginRequest $request): RedirectResponse
     {
-        $attributes = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required']
-        ]);
-
-        $executed = RateLimiter::attempt(
-            $_SERVER['REMOTE_ADDR'], //request()->ip()
-            $perMinute = 3,
-            function(){}
-        );
-
-        if(! $executed) {
-            throw ValidationException::withMessages([
-                 'Too many attempts. Try again later',
-            ]);
-        }
-
-        if(! Auth::attempt($attributes)) {
-            throw ValidationException::withMessages([
-                'email' => 'The provided credentials do not match our records.',
-            ]);
-        }
+        $request->authenticate();
 
         request()->session()->regenerate();
 
-        return redirect()->intended('/');
+        return redirect()->intended(route('home'));
     }
 
     public function destroy(): RedirectResponse
