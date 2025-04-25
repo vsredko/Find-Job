@@ -16,7 +16,7 @@ class JobSeeder extends Seeder
      */
     public function run(): void
     {
-        $countTags = 10;
+        $countTags = 20;
         $countJobs = 200;
         $countEmployers = 50;
 

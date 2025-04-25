@@ -36,7 +36,7 @@ class Employer extends Model
             ));
     }
 
-    public function storeLogo(UploadedFile $logo): string
+    public static function storeLogo(UploadedFile $logo): string
     {
         return ('storage/' . $logo->store('logos'));
     }
